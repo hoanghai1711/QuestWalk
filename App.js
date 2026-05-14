@@ -1,13 +1,21 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import AppNavigator from './src/navigation/AppNavigator';
+import { initSounds, playBackgroundMusic, pauseBackgroundMusic } from './src/utils/SoundManager';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+  useEffect(() => {
+    initSounds().then(() => {
+      playBackgroundMusic();
+    });
+    return () => {
+      // Dừng nhạc khi thoát app (tùy chọn)
+      // pauseBackgroundMusic();
+    };
+  }, []);
+
+  return <AppNavigator />;
 }
 
 const styles = StyleSheet.create({
